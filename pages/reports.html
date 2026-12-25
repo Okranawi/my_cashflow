@@ -1,0 +1,26 @@
+<section class="reports-page" data-page="reports" data-reports aria-labelledby="reports-title">
+  <header class="reports-header">
+    <div class="reports-heading">
+      <p class="eyebrow">ANALISIS KEUANGAN</p>
+      <h1 id="reports-title">Laporan keuangan</h1>
+      <p>Telusuri arus kas, pengeluaran per kategori, dan transaksi pada periode pilihan.</p>
+    </div>
+    <div data-report-export></div>
+  </header>
+
+  <div class="reports-alert reports-alert--warning" data-report-warning role="status" aria-live="polite" hidden></div>
+  <div class="reports-alert reports-alert--error" data-report-error role="alert" hidden></div>
+
+  <form class="reports-filters-card" data-report-filters novalidate>
+    <div class="reports-filter-grid" data-report-filter-fields></div>
+    <div class="reports-filter-actions" data-report-filter-actions></div>
+  </form>
+
+  <div class="reports-content" data-report-content aria-live="polite">
+    <section class="reports-stats" data-report-stats aria-label="Ringkasan laporan keuangan"></section>
+    <p class="reports-results-count" data-report-count></p>
+    <section class="reports-trend" data-report-trend aria-label="Tren pemasukan dan pengeluaran"></section>
+    <section class="reports-categories" data-report-categories aria-label="Ringkasan pengeluaran berdasarkan kategori"></section>
+    <section class="reports-transactions" data-report-transactions aria-label="Detail transaksi sesuai filter"></section>
+  </div>
+</section>

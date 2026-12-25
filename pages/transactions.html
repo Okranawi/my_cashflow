@@ -1,0 +1,21 @@
+<section class="transactions-page" data-page="transactions" data-transactions aria-labelledby="transactions-title">
+  <header class="transactions-header">
+    <div class="transactions-heading">
+      <p class="eyebrow">PENGELOLAAN KEUANGAN</p>
+      <h1 id="transactions-title">Transaksi</h1>
+      <p>Catat pemasukan dan pengeluaran, lalu telusuri riwayatnya.</p>
+    </div>
+    <div data-transaction-create></div>
+  </header>
+
+  <div class="transactions-alert transactions-alert--warning" data-transaction-storage-warning role="status" aria-live="polite" hidden></div>
+  <div class="transactions-alert transactions-alert--error" data-transaction-filter-error role="alert" hidden></div>
+
+  <div data-transaction-filters></div>
+
+  <section class="transactions-results" aria-label="Hasil transaksi">
+    <p class="transactions-results__count" data-transaction-count aria-live="polite"></p>
+    <div data-transaction-table></div>
+    <nav class="transactions-pagination" data-transaction-pagination aria-label="Halaman transaksi"></nav>
+  </section>
+</section>

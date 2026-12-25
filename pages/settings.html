@@ -1,0 +1,43 @@
+<section class="settings-page" data-page="settings" data-settings aria-labelledby="settings-title">
+  <header class="settings-header">
+    <div class="settings-heading">
+      <p class="eyebrow">PREFERENSI APLIKASI</p>
+      <h1 id="settings-title">Pengaturan</h1>
+      <p>Atur identitas aplikasi dan tampilan workspace Anda.</p>
+    </div>
+  </header>
+
+  <div class="settings-alert settings-alert--warning" data-settings-warning role="status" aria-live="polite" hidden></div>
+  <div class="settings-alert settings-alert--error" data-settings-error role="alert" hidden></div>
+
+  <form class="settings-form" data-settings-form novalidate>
+    <div class="settings-grid">
+      <section class="settings-card" aria-labelledby="settings-identity-title">
+        <div class="settings-card__heading">
+          <h2 id="settings-identity-title">Identitas & format</h2>
+          <p>Pengaturan nama dan format yang dipakai saat melihat informasi keuangan.</p>
+        </div>
+        <div class="settings-fields" data-settings-identity></div>
+        <p class="settings-inline-note">Saldo awal dikelola untuk setiap akun. <a href="#accounts">Buka pengaturan akun</a>.</p>
+      </section>
+
+      <section class="settings-card" aria-labelledby="settings-display-title">
+        <div class="settings-card__heading">
+          <h2 id="settings-display-title">Tampilan</h2>
+          <p>Tema dan kepadatan tabel berlaku pada seluruh halaman aplikasi.</p>
+        </div>
+        <div class="settings-fields" data-settings-display></div>
+      </section>
+    </div>
+
+    <div class="settings-actions" data-settings-actions></div>
+  </form>
+
+  <section class="settings-card settings-reset-card" aria-labelledby="settings-reset-title">
+    <div class="settings-reset-copy">
+      <h2 id="settings-reset-title">Data prototype</h2>
+      <p>Pulihkan transaksi, kategori, dan akun demo. Preferensi aplikasi tetap disimpan.</p>
+    </div>
+    <div data-settings-reset></div>
+  </section>
+</section>

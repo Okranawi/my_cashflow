@@ -1,0 +1,21 @@
+<section class="transactions-page" data-page="expenses" data-transactions data-transaction-type="expense" aria-labelledby="expenses-title">
+  <header class="transactions-header">
+    <div class="transactions-heading">
+      <p class="eyebrow">PENGELOLAAN KEUANGAN</p>
+      <h1 id="expenses-title">Pengeluaran</h1>
+      <p>Catat pengeluaran, telusuri riwayat, dan lihat rekap kategori berdasarkan periode.</p>
+    </div>
+    <div data-transaction-create></div>
+  </header>
+
+  <div class="transactions-alert transactions-alert--warning" data-transaction-storage-warning role="status" aria-live="polite" hidden></div>
+  <div class="transactions-alert transactions-alert--error" data-transaction-filter-error role="alert" hidden></div>
+  <section class="transaction-period-summary" data-transaction-summary aria-label="Rekap pengeluaran"></section>
+  <div data-transaction-filters></div>
+
+  <section class="transactions-results" aria-label="Riwayat pengeluaran">
+    <p class="transactions-results__count" data-transaction-count aria-live="polite"></p>
+    <div data-transaction-table></div>
+    <nav class="transactions-pagination" data-transaction-pagination aria-label="Halaman pengeluaran"></nav>
+  </section>
+</section>

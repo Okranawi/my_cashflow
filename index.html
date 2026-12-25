@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8fafc" />
+    <meta name="description" content="Daily Cashflow Management — workspace untuk pengelolaan arus kas harian." />
+    <title>Daily Cashflow Management</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="assets/css/custom.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased">
+    <div class="app-layout" id="app-layout">
+      <div id="sidebar-slot"></div>
+      <button class="drawer-backdrop" id="drawer-backdrop" type="button" aria-label="Tutup menu navigasi" tabindex="-1" hidden></button>
+
+      <div class="app-column">
+        <div id="header-slot"></div>
+        <main class="main-content" id="main-content" aria-live="polite">
+          <div class="shell-loading" id="shell-loading" role="status" aria-live="polite">
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <span>Menyiapkan workspace…</span>
+          </div>
+          <div id="page-outlet" tabindex="-1" hidden>
+            <section class="shell-placeholder" aria-labelledby="shell-title">
+              <div class="placeholder-icon"><i data-lucide="panels-top-left" aria-hidden="true"></i></div>
+              <p class="eyebrow">APPLICATION SHELL</p>
+              <h1 id="shell-title">Workspace siap digunakan</h1>
+              <p>Kerangka navigasi dan area halaman telah disiapkan. Konten halaman akan ditambahkan pada fase berikutnya.</p>
+            </section>
+          </div>
+        </main>
+        <div id="footer-slot"></div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@1.44.0/dist/umd/lucide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="config/app-config.js"></script>
+    <script src="config/menu-config.js"></script>
+    <script src="data/dummy-data.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/preferences.js"></script>
+    <script src="assets/js/finance.js"></script>
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/router.js"></script>
+    <script src="assets/js/ui-components.js"></script>
+    <script src="assets/js/formatter.js"></script>
+    <script src="assets/js/charts.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script src="assets/js/transactions.js"></script>
+    <script src="assets/js/categories.js"></script>
+    <script src="assets/js/accounts.js"></script>
+    <script src="assets/js/reports.js"></script>
+    <script src="assets/js/settings.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

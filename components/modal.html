@@ -1,0 +1,20 @@
+<template id="ui-modal-template">
+  <dialog class="ui-modal" aria-labelledby="ui-modal-title">
+    <div class="ui-modal__panel">
+      <header class="ui-modal__header">
+        <div class="ui-modal__heading">
+          <span class="ui-modal__icon" data-ui-icon><i data-lucide="circle-help" aria-hidden="true"></i></span>
+          <div>
+            <p class="ui-modal__eyebrow" data-ui-eyebrow></p>
+            <h2 id="ui-modal-title" data-ui-title></h2>
+          </div>
+        </div>
+        <button class="icon-button ui-modal__close" type="button" data-modal-close aria-label="Tutup dialog">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </header>
+      <div class="ui-modal__body" data-ui-body></div>
+      <footer class="ui-modal__actions" data-ui-actions></footer>
+    </div>
+  </dialog>
+</template>

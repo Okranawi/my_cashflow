@@ -1,0 +1,30 @@
+<section class="dashboard-page" data-page="dashboard" data-dashboard aria-labelledby="dashboard-title">
+  <header class="dashboard-header">
+    <div class="dashboard-heading">
+      <p class="eyebrow">RINGKASAN KEUANGAN</p>
+      <h1 id="dashboard-title">Dashboard</h1>
+      <p>Pantau arus kas dan aktivitas keuangan Anda.</p>
+    </div>
+    <div class="dashboard-period" data-dashboard-filter></div>
+  </header>
+
+  <div class="dashboard-alert" data-dashboard-warning role="status" aria-live="polite" hidden></div>
+  <div class="dashboard-alert dashboard-alert--error" data-dashboard-error role="alert" hidden></div>
+  <div class="dashboard-loading" data-dashboard-loading role="status">
+    <span class="loading-spinner" aria-hidden="true"></span>
+    <span>Memuat ringkasan keuangan…</span>
+  </div>
+
+  <div class="dashboard-content" data-dashboard-content hidden>
+    <section class="dashboard-stats" data-dashboard-stats aria-label="Ringkasan saldo dan arus kas"></section>
+
+    <section class="dashboard-activity" data-dashboard-activity aria-live="polite"></section>
+
+    <section class="dashboard-chart-grid" aria-label="Grafik keuangan">
+      <div data-dashboard-cashflow-chart></div>
+      <div data-dashboard-category-chart></div>
+    </section>
+
+    <section class="dashboard-recent" data-dashboard-recent></section>
+  </div>
+</section>
