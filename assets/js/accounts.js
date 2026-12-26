@@ -185,7 +185,7 @@
     return { form, error };
   }
 
-  function saveAccount(state, form, existing, closeAfterSave) {
+  async function saveAccount(state, form, existing, closeAfterSave) {
     const error = form.querySelector(".reference-form__error");
     if (!form.reportValidity()) return false;
     const values = {
@@ -219,7 +219,7 @@
       const accounts = current
         ? snapshot.accounts.map((account) => account.id === current.id ? { ...account, ...values } : account)
         : [...snapshot.accounts, { id: makeId(snapshot.accounts), ...values }];
-      window.CashflowStore.saveSnapshot({ ...snapshot, accounts });
+      await window.CashflowStore.saveSnapshot({ ...snapshot, accounts });
       notifySaved(current ? "Akun berhasil diperbarui." : "Akun berhasil ditambahkan.");
       error.hidden = true;
       if (closeAfterSave) state.modalControl?.close("save");
@@ -232,15 +232,24 @@
     }
   }
 
-  function openAccountForm(state, existing = null) {
+  async function openAccountForm(state, existing = null) {
+    if (existing) {
+      try {
+        existing = await window.CashflowAPI.getAccount(existing.id);
+        if (activePage !== state) return;
+      } catch (error) {
+        window.CashflowUI.toast({ message: error.message || "Detail akun tidak dapat dimuat.", tone: "danger" });
+        return;
+      }
+    }
     state.modalControl?.close("replace");
     const returnFocus = document.activeElement;
     const { form } = makeForm(state, existing);
     let modalControl;
     const save = (closeAfterSave) => saveAccount(state, form, existing, closeAfterSave);
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      save(true);
+      await save(true);
     });
     modalControl = window.CashflowUI.modal({
       title: existing ? "Edit akun" : "Tambah akun",
@@ -289,7 +298,7 @@
         window.CashflowUI.toast({ message: "Akun sekarang memiliki riwayat atau saldo dan tidak dapat dihapus.", tone: "warning" });
         return;
       }
-      window.CashflowStore.saveSnapshot({ ...snapshot, accounts: snapshot.accounts.filter((account) => account.id !== accountId) });
+      await window.CashflowStore.saveSnapshot({ ...snapshot, accounts: snapshot.accounts.filter((account) => account.id !== accountId) });
       notifySaved("Akun berhasil dihapus.");
     } catch (error) {
       console.error("Akun tidak dapat dihapus:", error);
@@ -315,7 +324,7 @@
       }
       const latest = window.CashflowStore.getSnapshot();
       if (!latest.accounts.some((account) => account.id === accountId)) return;
-      window.CashflowStore.saveSnapshot({
+      await window.CashflowStore.saveSnapshot({
         ...latest,
         accounts: latest.accounts.map((account) => account.id === accountId ? { ...account, status: nextStatus } : account),
       });

@@ -141,7 +141,7 @@
     return { form, error };
   }
 
-  function saveCategory(state, form, existing, closeAfterSave) {
+  async function saveCategory(state, form, existing, closeAfterSave) {
     const error = form.querySelector(".reference-form__error");
     if (!form.reportValidity()) return false;
     const name = form.querySelector('[name="name"]').value.trim();
@@ -174,7 +174,7 @@
       const categories = current
         ? snapshot.categories.map((category) => category.id === current.id ? { ...category, name, type } : category)
         : [...snapshot.categories, { id: makeId(snapshot.categories), name, type }];
-      window.CashflowStore.saveSnapshot({ ...snapshot, categories });
+      await window.CashflowStore.saveSnapshot({ ...snapshot, categories });
       notifySaved(current ? "Kategori berhasil diperbarui." : "Kategori berhasil ditambahkan.");
       error.hidden = true;
       if (closeAfterSave) state.modalControl?.close("save");
@@ -187,15 +187,24 @@
     }
   }
 
-  function openCategoryForm(state, existing = null) {
+  async function openCategoryForm(state, existing = null) {
+    if (existing) {
+      try {
+        existing = await window.CashflowAPI.getCategory(existing.id);
+        if (activePage !== state) return;
+      } catch (error) {
+        window.CashflowUI.toast({ message: error.message || "Detail kategori tidak dapat dimuat.", tone: "danger" });
+        return;
+      }
+    }
     state.modalControl?.close("replace");
     const returnFocus = document.activeElement;
     const { form } = makeForm(state, existing);
     let modalControl;
     const save = (closeAfterSave) => saveCategory(state, form, existing, closeAfterSave);
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      save(true);
+      await save(true);
     });
     modalControl = window.CashflowUI.modal({
       title: existing ? "Edit kategori" : "Tambah kategori",
@@ -243,7 +252,7 @@
         window.CashflowUI.toast({ message: "Kategori telah dipakai transaksi dan tidak jadi dihapus.", tone: "warning" });
         return;
       }
-      window.CashflowStore.saveSnapshot({ ...latest, categories: latest.categories.filter((item) => item.id !== categoryId) });
+      await window.CashflowStore.saveSnapshot({ ...latest, categories: latest.categories.filter((item) => item.id !== categoryId) });
       notifySaved("Kategori berhasil dihapus.");
     } catch (error) {
       console.error("Kategori tidak dapat dihapus:", error);

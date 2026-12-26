@@ -548,7 +548,7 @@
     return { form, error };
   }
 
-  function commitTransaction(state, form, existing, closeAfterSave) {
+  async function commitTransaction(state, form, existing, closeAfterSave) {
     const error = form.querySelector(".transaction-form__error");
     const amountControl = form.querySelector('[name="amount"]');
     amountControl.setCustomValidity("");
@@ -590,7 +590,7 @@
       } else {
         transactions = [{ id: createId(snapshot.transactions), ...values }, ...snapshot.transactions];
       }
-      window.CashflowStore.saveSnapshot({ ...snapshot, transactions });
+      await window.CashflowStore.saveSnapshot({ ...snapshot, transactions });
       state.page = 1;
       notifySave(existing ? "Transaksi berhasil diperbarui." : "Transaksi berhasil ditambahkan.");
       error.hidden = true;
@@ -604,15 +604,24 @@
     }
   }
 
-  function openTransactionForm(state, existing = null) {
+  async function openTransactionForm(state, existing = null) {
+    if (existing) {
+      try {
+        existing = await window.CashflowAPI.getTransaction(existing.id);
+        if (activePage !== state) return;
+      } catch (error) {
+        window.CashflowUI.toast({ message: error.message || "Detail transaksi tidak dapat dimuat.", tone: "danger" });
+        return;
+      }
+    }
     state.modalControl?.close("replace");
     const returnFocus = document.activeElement;
     const { form } = makeForm(state, existing);
     let modalControl;
     const save = (closeAfterSave) => commitTransaction(state, form, existing, closeAfterSave);
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      save(true);
+      await save(true);
     });
     modalControl = window.CashflowUI.modal({
       title: existing ? `Edit ${state.fixedType === "income" ? "pemasukan" : state.fixedType === "expense" ? "pengeluaran" : "transaksi"}` : `Tambah ${state.fixedType === "income" ? "pemasukan" : state.fixedType === "expense" ? "pengeluaran" : "transaksi"}`,
@@ -658,7 +667,7 @@
         window.CashflowUI.toast({ message: "Transaksi sudah tidak ada di daftar.", tone: "info" });
         return;
       }
-      window.CashflowStore.saveSnapshot({
+      await window.CashflowStore.saveSnapshot({
         ...snapshot,
         transactions: snapshot.transactions.filter((item) => item.id !== transaction.id),
       });

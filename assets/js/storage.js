@@ -6,6 +6,7 @@
   let storageAvailable = true;
   let warning = "";
   let storageListenerBound = false;
+  let apiConnected = false;
   const subscribers = new Set();
 
   function clone(value) {
@@ -88,6 +89,7 @@
     if (storageListenerBound) return;
     storageListenerBound = true;
     window.addEventListener("storage", (event) => {
+      if (apiConnected) return;
       if (event.key !== storageKey && event.key !== null) return;
       try {
         const stored = window.localStorage.getItem(storageKey);
@@ -107,6 +109,11 @@
   }
 
   function persist() {
+    if (apiConnected) {
+      storageAvailable = true;
+      warning = "";
+      return;
+    }
     try {
       window.localStorage.setItem(storageKey, JSON.stringify(snapshot));
       storageAvailable = true;
@@ -150,14 +157,28 @@
     return getSnapshot();
   }
 
+  async function connect() {
+    const loaded = await window.CashflowAPI.loadSnapshot();
+    if (!isValidSnapshot(loaded)) throw new Error("Data dari API tidak memenuhi model cashflow aplikasi.");
+    snapshot = clone(loaded);
+    apiConnected = true;
+    storageAvailable = true;
+    warning = "";
+    bindStorageEvents();
+    return getSnapshot();
+  }
+
   function getSnapshot() {
     if (!snapshot) initialize();
     return clone(snapshot);
   }
 
-  function saveSnapshot(nextSnapshot) {
+  async function saveSnapshot(nextSnapshot) {
     if (nextSnapshot?.version !== 2 || !isValidSnapshot(nextSnapshot)) throw new TypeError("Data cashflow tidak valid dan tidak dapat disimpan.");
-    snapshot = clone(nextSnapshot);
+    if (!apiConnected) throw new Error("API belum tersambung. Muat ulang aplikasi setelah server tersedia.");
+    const saved = await window.CashflowAPI.syncSnapshot(getSnapshot(), clone(nextSnapshot));
+    if (!isValidSnapshot(saved)) throw new Error("API mengembalikan data cashflow yang tidak valid.");
+    snapshot = clone(saved);
     persist();
     notifySubscribers();
     return getSnapshot();
@@ -175,6 +196,7 @@
 
   window.CashflowStore = Object.freeze({
     initialize,
+    connect,
     getSnapshot,
     saveSnapshot,
     subscribe,

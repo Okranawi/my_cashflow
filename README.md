@@ -9,17 +9,18 @@ Prototype frontend untuk pengelolaan arus kas harian.
 - Vanilla JavaScript ES6+
 - Lucide Icons CDN
 - Chart.js CDN untuk grafik dashboard dan laporan
-- Local Storage untuk data prototype, akun, dan preferensi aplikasi
+- REST API dari koleksi Postman untuk kategori, akun, transaksi, dan preferensi
+- Local Storage hanya sebagai cache kompatibilitas; server API menjadi sumber data aktif
 
 ## Menjalankan aplikasi
 
-Aplikasi menggunakan CDN, sehingga koneksi internet diperlukan untuk memuat Tailwind, Lucide, dan Chart.js. Jalankan dari web server statis lokal (jangan membuka `index.html` dengan `file://`). Contoh dengan Python:
+Aplikasi menggunakan CDN, sehingga koneksi internet diperlukan untuk memuat Tailwind, Lucide, dan Chart.js. API Daily Cashflow harus berjalan di `http://localhost:3000` (konfigurasi pada `config/app-config.js`). Jalankan frontend melalui web server statis lokal (jangan membuka `index.html` dengan `file://`). Contoh dengan Python:
 
 ```powershell
 python -m http.server 8000
 ```
 
-Kemudian buka `http://localhost:8000` di browser.
+Kemudian buka `http://localhost:8000` di browser. Aplikasi memuat data server saat dibuka dan menampilkan pesan jika API tidak dapat dijangkau. API harus mengizinkan origin frontend melalui CORS. Endpoint API dan contoh payload ada di [koleksi Postman](docs/Daily-Cashflow-API.postman_collection.json).
 
 ## Struktur saat ini
 
@@ -28,6 +29,7 @@ index.html
 assets/
   css/custom.css
   js/app.js
+  js/api.js
   js/accounts.js
   js/charts.js
   js/categories.js
@@ -66,7 +68,7 @@ docs/
 
 Phase 10 — Integration Testing & Final QA terblokir pada pemeriksaan browser nyata. Halaman Pemasukan dan Pengeluaran memakai modul transaksi serta sumber data yang sama, dengan rekap berdasarkan tanggal dan analisis kategori pengeluaran. Hasil uji dan pekerjaan QA yang masih tertunda ada di [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) dan [laporan final QA](docs/FINAL_QA_REPORT.md).
 
-**Batasan saat ini:** pemeriksaan visual, keyboard, console, dan pemuatan CDN di browser nyata belum dapat dilakukan di lingkungan audit. Prototipe hanya mendukung IDR tanpa konversi mata uang; data disimpan di Local Storage untuk keperluan prototype, bukan sebagai penyimpanan finansial produksi.
+**Batasan saat ini:** API lokal yang diperiksa belum mengirim header CORS `Access-Control-Allow-Origin` untuk origin frontend lokal, sehingga browser memblokir akses meski endpoint merespons dari command line. Konfigurasi CORS perlu diperbaiki di server API sebelum aplikasi dapat digunakan melalui browser; source backend tidak ada di repository ini. Pemeriksaan visual, keyboard, console, dan pemuatan CDN di browser nyata juga belum dilakukan. Prototipe hanya mendukung IDR tanpa konversi mata uang. Koleksi API tidak menyediakan operasi reset demo sehingga tombol tersebut dinonaktifkan.
 
 ## Menggunakan komponen UI
 

@@ -17,6 +17,7 @@
   let storageAvailable = true;
   let warning = "";
   let storageListenerBound = false;
+  let apiConnected = false;
 
   function clone(value) {
     return JSON.parse(JSON.stringify(value));
@@ -62,6 +63,11 @@
   }
 
   function persist() {
+    if (apiConnected) {
+      storageAvailable = true;
+      warning = "";
+      return;
+    }
     try {
       window.localStorage.setItem(storageKey, JSON.stringify({ version: 1, ...preferences }));
       storageAvailable = true;
@@ -128,10 +134,31 @@
     return getSnapshot();
   }
 
-  function save(nextValues) {
+  async function connect() {
+    const remote = await window.CashflowAPI.loadPreferences();
+    const normalized = normalize({
+      appName: remote.app_name ?? remote.appName,
+      currency: remote.currency,
+      dateFormat: remote.date_format ?? remote.dateFormat,
+      theme: remote.theme,
+      density: remote.density,
+    });
+    if (!normalized) throw new Error("Preferensi dari API tidak valid.");
+    preferences = normalized;
+    apiConnected = true;
+    storageAvailable = true;
+    warning = "";
+    persist();
+    apply();
+    notify();
+    return getSnapshot();
+  }
+
+  async function save(nextValues) {
     if (!preferences) initialize();
     const nextPreferences = normalize({ ...preferences, ...nextValues });
     if (!nextPreferences) throw new TypeError("Periksa nama aplikasi dan nilai preferensi sebelum menyimpan.");
+    await window.CashflowAPI.savePreferences(nextPreferences);
     preferences = nextPreferences;
     persist();
     apply();
@@ -145,6 +172,5 @@
     return () => subscribers.delete(callback);
   }
 
-  window.CashflowPreferences = Object.freeze({ initialize, getSnapshot, getStatus, save, subscribe, apply, getStorageKey: () => storageKey });
-  initialize();
+  window.CashflowPreferences = Object.freeze({ initialize, connect, getSnapshot, getStatus, save, subscribe, apply, getStorageKey: () => storageKey });
 })();

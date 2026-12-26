@@ -1,0 +1,182 @@
+{
+  "info": {
+    "_postman_id": "c86cded9-165e-4e79-a3a1-6f0497cc1835",
+    "name": "Daily Cashflow API",
+    "description": "REST API untuk Daily Cashflow Management. Jalankan health check, lalu buat kategori dan akun sebelum membuat transaksi. ID dari operasi create disimpan otomatis sebagai collection variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "categoryId", "value": "", "type": "string" },
+    { "key": "accountId", "value": "", "type": "string" },
+    { "key": "transactionId", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/health" },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "List categories",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/categories" },
+          "response": []
+        },
+        {
+          "name": "Create category",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 201) {", "  pm.collectionVariables.set('categoryId', pm.response.json().data.id);", "}"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Belanja Harian\",\n  \"type\": \"expense\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/categories"
+          },
+          "response": []
+        },
+        {
+          "name": "Get category",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/categories/{{categoryId}}" },
+          "response": []
+        },
+        {
+          "name": "Update category",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Belanja Rumah\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/categories/{{categoryId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete category",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/categories/{{categoryId}}" },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "List accounts with current balance",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/accounts" },
+          "response": []
+        },
+        {
+          "name": "Create account",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 201) {", "  pm.collectionVariables.set('accountId', pm.response.json().data.id);", "}"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Dompet Tunai\",\n  \"type\": \"cash\",\n  \"initial_balance\": 500000,\n  \"status\": \"active\",\n  \"description\": \"Uang tunai harian\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/accounts"
+          },
+          "response": []
+        },
+        {
+          "name": "Get account",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/accounts/{{accountId}}" },
+          "response": []
+        },
+        {
+          "name": "Update account",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"inactive\",\n  \"description\": \"Tidak digunakan sementara\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/accounts/{{accountId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete account",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/accounts/{{accountId}}" },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "List transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/transactions?limit=50&offset=0", "host": ["{{baseUrl}}"], "path": ["api", "transactions"], "query": [{ "key": "limit", "value": "50" }, { "key": "offset", "value": "0" }] }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter transactions by type and date",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/transactions?type=expense&from=2026-01-01&to=2026-12-31&limit=50&offset=0", "host": ["{{baseUrl}}"], "path": ["api", "transactions"], "query": [{ "key": "type", "value": "expense" }, { "key": "from", "value": "2026-01-01" }, { "key": "to", "value": "2026-12-31" }, { "key": "limit", "value": "50" }, { "key": "offset", "value": "0" }] }
+          },
+          "response": []
+        },
+        {
+          "name": "Create transaction",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 201) {", "  pm.collectionVariables.set('transactionId', pm.response.json().data.id);", "}"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"transaction_date\": \"2026-01-15\",\n  \"description\": \"Belanja kebutuhan\",\n  \"type\": \"expense\",\n  \"category_id\": \"{{categoryId}}\",\n  \"account_id\": \"{{accountId}}\",\n  \"amount\": 125000,\n  \"notes\": \"\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/transactions"
+          },
+          "response": []
+        },
+        {
+          "name": "Get transaction",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/transactions/{{transactionId}}" },
+          "response": []
+        },
+        {
+          "name": "Update transaction",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"amount\": 130000,\n  \"notes\": \"Nilai diperbarui\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/transactions/{{transactionId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete transaction",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/transactions/{{transactionId}}" },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Preferences",
+      "item": [
+        {
+          "name": "Get preferences",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/preferences" },
+          "response": []
+        },
+        {
+          "name": "Update preferences",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"app_name\": \"Daily Cashflow Management\",\n  \"currency\": \"IDR\",\n  \"date_format\": \"short\",\n  \"theme\": \"light\",\n  \"density\": \"comfortable\"\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/preferences"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

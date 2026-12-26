@@ -98,9 +98,11 @@
     const saveButton = window.CashflowUI.button({ label: "Simpan pengaturan", icon: "save", variant: "primary", type: "submit" });
     root.querySelector("[data-settings-actions]").append(saveButton);
     const resetButton = window.CashflowUI.button({ label: "Pulihkan data demo", icon: "rotate-ccw", variant: "danger" });
+    resetButton.disabled = true;
+    resetButton.title = "API pada koleksi Postman tidak menyediakan operasi pemulihan data demo.";
     root.querySelector("[data-settings-reset]").append(resetButton);
 
-    root.querySelector("[data-settings-form]").addEventListener("submit", (submitEvent) => {
+    root.querySelector("[data-settings-form]").addEventListener("submit", async (submitEvent) => {
       submitEvent.preventDefault();
       const nextValues = {
         appName: state.appName.value,
@@ -110,7 +112,7 @@
         density: state.density.value,
       };
       try {
-        const saved = window.CashflowPreferences.save(nextValues);
+        const saved = await window.CashflowPreferences.save(nextValues);
         populateForm(state, saved);
         setMessage(root, "", "");
         updateStorageWarning(root);
@@ -121,29 +123,6 @@
         });
       } catch (error) {
         setMessage(root, "error", error.message || "Pengaturan tidak dapat disimpan.");
-      }
-    });
-
-    resetButton.addEventListener("click", async () => {
-      const confirmed = await window.CashflowUI.confirm({
-        title: "Pulihkan data demo?",
-        message: "Semua transaksi, kategori, dan akun saat ini akan diganti dengan data demo. Preferensi aplikasi tidak berubah.",
-        confirmLabel: "Pulihkan data",
-        cancelLabel: "Batal",
-        tone: "danger",
-      });
-      if (!confirmed || activeSettings !== state) return;
-      try {
-        window.CashflowStore.saveSnapshot(window.CASHFLOW_SEED.build());
-        setMessage(root, "", "");
-        const storageStatus = window.CashflowStore.getStatus();
-        window.CashflowUI.toast({
-          message: storageStatus.storageAvailable ? "Data demo berhasil dipulihkan." : "Data demo dipulihkan sementara di tab ini.",
-          tone: storageStatus.storageAvailable ? "success" : "warning",
-        });
-      } catch (error) {
-        console.error("Data demo tidak dapat dipulihkan:", error);
-        setMessage(root, "error", "Data tidak dapat dipulihkan. Muat ulang halaman dan coba lagi.");
       }
     });
 

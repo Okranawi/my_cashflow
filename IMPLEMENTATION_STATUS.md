@@ -173,3 +173,15 @@ Tanggal audit: 2026-11-29
 **Acceptance criteria Phase 10:** pemeriksaan source, static route, integrasi data, transaksi CRUD, kalkulasi, persistensi simulasi, local HTTP, dan audit statis lulus. Kriteria visual/responsif/console browser masih tertunda, sehingga fase belum dapat ditandai Completed. Tidak ada bug kritis yang ditemukan pada pengujian yang berhasil dijalankan.
 
 **Berikutnya:** jalankan QA browser nyata pada desktop, tablet, dan mobile, termasuk console, CDN, keyboard/modal, history navigasi, serta persistensi setelah reload. Setelah bukti itu tersedia, evaluasi ulang status Phase 10. Tidak ada fase lanjutan di Implementation Plan; tunggu arahan pemilik untuk roadmap berikutnya.
+
+## Integrasi API Daily Cashflow (instruksi pemilik, 2026-12-26)
+
+**Status:** Blocked untuk runtime browser. Adapter frontend sudah terimplementasi, tetapi API lokal yang berjalan tidak mengirim `Access-Control-Allow-Origin` untuk origin frontend (`http://localhost:8000`), sehingga browser akan memblokir semua request lintas origin. Source backend tidak tersedia di repository ini. Phase 10 tetap Blocked.
+
+**Diimplementasikan:** klien REST terpusat memakai `http://localhost:3000` dari `APP_CONFIG`; startup memuat kategori, akun, seluruh halaman transaksi ber-paginasi, serta preferensi server. Data snake_case API dinormalisasi ke model UI. Operasi CRUD halaman transaksi, kategori, dan akun memakai POST/PATCH/DELETE API; edit memakai endpoint GET detail. Preferensi memakai GET/PATCH. ID yang dibuat API dipakai kembali di UI dan relasi transaksi dipetakan ke ID server. Error koneksi/API ditampilkan tanpa menampilkan perubahan sebagai berhasil. Local Storage tidak menjadi sumber data aktif saat koneksi API sudah terbentuk.
+
+**Batasan:** koleksi menyediakan read/update preferensi, bukan CRUD penuh preferensi. Koleksi tidak menyediakan reset data demo; tombol pemulihan dinonaktifkan. Frontend memerlukan API di `http://localhost:3000`. Backend tidak dibuat atau diubah dalam pekerjaan ini.
+
+**Pemeriksaan:** `node --check` lulus untuk 19 file JavaScript; smoke test HTTP statis lulus pada 13 path. Health check API lokal lulus. Uji API dari Node lulus untuk list/detail dan CRUD kategori, akun, transaksi, pemetaan ID server, relasi foreign key, serta GET/PATCH preferensi; semua record uji sementara dibersihkan. Uji VM `CashflowStore` lulus untuk connect dan siklus create/update/delete melalui bridge API. Pemeriksaan header API menemukan CORS tidak mengizinkan origin frontend. Karena itu CRUD di browser belum dapat diverifikasi dan belum bisa dipakai sampai CORS backend disesuaikan. Tampilan/console browser nyata juga belum diperiksa.
+
+**Files:** dibuat `assets/js/api.js`; diperbarui `index.html`, `config/app-config.js`, `assets/js/app.js`, `assets/js/storage.js`, `assets/js/preferences.js`, `assets/js/transactions.js`, `assets/js/categories.js`, `assets/js/accounts.js`, `assets/js/settings.js`, `pages/settings.html`, dan `README.md`.
